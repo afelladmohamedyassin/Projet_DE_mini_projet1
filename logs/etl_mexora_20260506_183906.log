@@ -1,0 +1,38 @@
+2026-05-06 18:39:09,602 - INFO - ============================================================
+2026-05-06 18:39:09,604 - INFO - DÉMARRAGE PIPELINE ETL MEXORA
+2026-05-06 18:39:09,604 - INFO - ============================================================
+2026-05-06 18:39:09,606 - INFO - --- PHASE EXTRACT ---
+2026-05-06 18:39:09,904 - INFO - [EXTRACT] Commandes : 50000 lignes extraites depuis data/commandes_mexora.csv
+2026-05-06 18:39:09,999 - INFO - [EXTRACT] Clients : 10200 lignes extraites depuis data/clients_mexora.csv
+2026-05-06 18:39:10,007 - INFO - [EXTRACT] Produits : 200 lignes extraites depuis data/produits_mexora.json
+2026-05-06 18:39:10,018 - INFO - [EXTRACT] Régions : 49 lignes extraites depuis data/regions_maroc.csv
+2026-05-06 18:39:10,020 - INFO - --- PHASE TRANSFORM ---
+2026-05-06 18:39:10,038 - INFO - [TRANSFORM] Colonne 'date_delivery' renommée en 'date_livraison'
+2026-05-06 18:39:10,083 - INFO - [TRANSFORM] R1 : 0 doublons d'id_commande supprimés
+2026-05-06 18:39:17,425 - INFO - [TRANSFORM] R2 : 0 lignes avec dates de commande illisibles supprimées
+2026-05-06 18:39:17,541 - INFO - [TRANSFORM] R3 : 1018 noms de villes erronés ont été harmonisés
+2026-05-06 18:39:17,651 - WARNING - [TRANSFORM] R4 : 0 statuts non-standards remplacés par 'inconnu'
+2026-05-06 18:39:17,741 - INFO - [TRANSFORM] R5 : 50 lignes avec quantité <= 0 supprimées
+2026-05-06 18:39:17,826 - INFO - [TRANSFORM] R6 : 1309 commandes test (prix = 0) supprimées
+2026-05-06 18:39:17,839 - INFO - [TRANSFORM] R7 : 3521 valeurs d'id_livreur manquantes remplacées par '-1'
+2026-05-06 18:39:17,840 - INFO - [TRANSFORM] BILAN COMMANDES : 50000 -> 48641 lignes (Total supprimé : 1359)
+2026-05-06 18:39:17,929 - INFO - [TRANSFORM] R1 Clients : 286 profils clients en doublon supprimés
+2026-05-06 18:39:17,946 - INFO - [TRANSFORM] R2 Clients : Formats de sexe harmonisés ('m', 'f' ou 'inconnu')
+2026-05-06 18:39:17,979 - INFO - [TRANSFORM] R3 Clients : 50 dates de naissance impossibles (âge < 16 ou > 100) effacées
+2026-05-06 18:39:18,011 - INFO - [TRANSFORM] R4 Clients : 3204 emails invalides vidés (Regex non respectée)
+2026-05-06 18:39:18,034 - INFO - [TRANSFORM] BILAN CLIENTS : 10200 -> 9914 lignes prêtes
+2026-05-06 18:39:18,039 - INFO - [TRANSFORM] R1 Produits : Casse des catégories harmonisée
+2026-05-06 18:39:18,048 - INFO - [TRANSFORM] R2 Produits : 5 prix manquants remplacés par 0.0
+2026-05-06 18:39:18,056 - INFO - [TRANSFORM] Produits : 12 produits inactifs conservés pour historique (SCD)
+2026-05-06 18:39:18,068 - INFO - [TRANSFORM] Produits : 200 lignes prêtes
+2026-05-06 18:39:18,200 - INFO - [TRANSFORM] Segments Clients : Calcul des segments Gold/Silver/Bronze terminé
+2026-05-06 18:39:18,458 - INFO - [TRANSFORM] Dim Temps : Dimension temporelle générée avec 1461 jours
+2026-05-06 18:39:18,470 - INFO - --- PHASE LOAD ---
+2026-05-06 18:39:20,635 - INFO - [LOAD] dim_temps : 1461 lignes chargées avec succès
+2026-05-06 18:39:20,832 - INFO - [LOAD] dim_produit : 200 lignes chargées avec succès
+2026-05-06 18:39:27,960 - INFO - [LOAD] dim_client : 9914 lignes chargées avec succès
+2026-05-06 18:39:28,006 - INFO - [LOAD] dim_region : 49 lignes chargées avec succès
+2026-05-06 18:39:52,220 - INFO - [LOAD] fait_ventes : 48641 lignes chargées avec succès
+2026-05-06 18:39:52,222 - INFO - ============================================================
+2026-05-06 18:39:52,224 - INFO - PIPELINE TERMINÉ AVEC SUCCÈS EN 42.62 SECONDES
+2026-05-06 18:39:52,228 - INFO - ============================================================
